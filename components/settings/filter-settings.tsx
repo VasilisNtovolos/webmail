@@ -70,7 +70,7 @@ export function RuleSummary({ rule }: { rule: FilterRule }) {
   const t = useTranslations("settings.filters");
   const period = usePeriodLabel(rule);
 
-  const conditions = rule.conditions.slice(0, 2).map((c) => {
+  const formatCondition = (c: FilterRule["conditions"][number]) => {
     const field = t(`condition_fields.${c.field}`);
     // "All messages" says it all: no comparator, no value.
     if (c.field === "all") return field;
@@ -86,7 +86,16 @@ export function RuleSummary({ rule }: { rule: FilterRule }) {
       ? c.value.map((v) => `"${v}"`).join(` ${t("or")} `)
       : `"${c.value}"`;
     return `${field} ${comparator} ${valueStr}`;
-  });
+  };
+  const formatTree = (node: FilterConditionTree): string => {
+    if ("condition" in node) {
+      return formatCondition(node.condition);
+    }
+
+    // Εδώ θα χειριστούμε την ομάδα. TODO
+  };
+
+  const conditions = rule.conditions.slice(0, 2).map(formatCondition);
 
   const joiner = rule.matchType === "all" ? t("and") : t("or");
 
@@ -329,7 +338,7 @@ export function FilterSettings() {
   const forwardsOfEdited = forwardsAround(
     runOrder,
     runOrder.length - rules.length +
-      (editedIndex >= 0 ? editedIndex : rules.filter((r) => !isReadonlyRule(r)).length),
+    (editedIndex >= 0 ? editedIndex : rules.filter((r) => !isReadonlyRule(r)).length),
     editedIndex >= 0,
   );
 
@@ -676,7 +685,7 @@ export function FilterSettings() {
                 const tooltip = t("managed_by_tooltip", { source: label });
                 const hasStructuredSummary =
                   rule.origin === "external" &&
-                  rule.conditions.length > 0 &&
+                  (rule.conditions.length > 0 || rule.conditionTree !== undefined) &&
                   rule.actions.length > 0;
                 return (
                   <div
@@ -723,11 +732,10 @@ export function FilterSettings() {
                   onDragOver={(e) => handleDragOver(e, index)}
                   onDrop={(e) => handleDrop(e, index)}
                   onDragEnd={handleDragEnd}
-                  className={`flex flex-wrap items-start gap-x-3 gap-y-1 p-3 rounded-md border transition-colors sm:flex-nowrap ${
-                    dragOverIndex === index
+                  className={`flex flex-wrap items-start gap-x-3 gap-y-1 p-3 rounded-md border transition-colors sm:flex-nowrap ${dragOverIndex === index
                       ? "border-primary bg-primary/5"
                       : "border-border hover:bg-muted/50"
-                  } ${!rule.enabled ? "opacity-60" : ""}`}
+                    } ${!rule.enabled ? "opacity-60" : ""}`}
                 >
                   <div
                     className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground pt-0.5"

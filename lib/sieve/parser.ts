@@ -8,6 +8,7 @@ import type {
   VacationAudience,
   VacationForward,
   VacationSieveConfig,
+  FilterConditionTree,
 } from '@/lib/jmap/sieve-types';
 import { debug } from '@/lib/debug';
 import { isPeriodBoundary } from '@/lib/sieve/period';
@@ -596,6 +597,23 @@ function parseCondition(raw: string): { matchType: 'all' | 'any'; conditions: Fi
   }
   return { matchType, conditions };
 }
+//TODO WORK IN PROGRESS
+function parseConditionTree(raw: string): FilterConditionTree | null {
+  const s = raw.trim();
+  const group = /^(allof|anyof)\s*\(([\s\S]*)\)$/.exec(s);
+  if (group) {
+    const parts = splitTopLevelComma(group[2]);
+    const children: FilterConditionTree[] = [];
+    for (const part of parts) {
+      const child = parseConditionTree(part);
+      if (child === null) return null;
+      children.push(child);
+    }
+    return { matchType: group[1] === 'allof' ? 'all' : 'any', children };
+  }
+  const condition = parseAtom(raw);
+  return condition ? { condition } : null;
+}
 
 function parseAction(raw: string): FilterAction | null {
   const s = raw.trim();
@@ -670,7 +688,8 @@ function parseIfBlockToRule(block: TopBlock, idPrefix: string, index: number): F
   const bodyStr = afterIf.slice(braceIdx + 1, lastBraceIdx).trim();
 
   const cond = parseCondition(condStr);
-  if (!cond || cond.conditions.length === 0) return null;
+  const conditionTree = cond === null ? parseConditionTree(condStr) : undefined;
+  if ((!cond || cond.conditions.length === 0) && !conditionTree) return null;
 
   const actionStmts = splitStatements(bodyStr);
   const actions: FilterAction[] = [];
@@ -698,8 +717,9 @@ function parseIfBlockToRule(block: TopBlock, idPrefix: string, index: number): F
     id: `${idPrefix}-${index}`,
     name,
     enabled: true,
-    matchType: cond.matchType,
-    conditions: cond.conditions,
+    matchType: cond?.matchType ?? (conditionTree && 'matchType' in conditionTree ? conditionTree.matchType : 'all'),
+    conditions: cond?.conditions ?? [],
+    conditionTree: conditionTree ?? undefined,
     actions,
     stopProcessing,
     origin: 'external',

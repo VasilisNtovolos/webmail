@@ -97,3 +97,23 @@ describe('filter rule summary (expanded view)', () => {
     expect(container.textContent).toBe('condition_fields.all → action_types.mark_read');
   });
 });
+
+it('shows nested conditions in the compact rule summary', () => {
+  const nested = rule({
+    conditionTree: {
+      matchType: 'all',
+      children: [
+        {
+          matchType: 'any',
+          children: [
+            { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+            { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+          ],
+        },
+        { condition: { field: 'subject', comparator: 'contains', value: 'invoice' } },
+      ],
+    },
+  });
+  const { container } = render(<RuleSummary rule={nested} />);
+  expect(container).toHaveTextContent('a@x.com');
+});

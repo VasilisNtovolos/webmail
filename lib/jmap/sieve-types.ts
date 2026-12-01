@@ -26,6 +26,10 @@ export type FilterConditionField =
   // Every message (Sieve `true`): no value, and always the comparator 'any'.
   | 'all';
 
+export type FilterConditionTree =
+  | { condition: FilterCondition }
+  | { matchType: 'all' | 'any'; children: FilterConditionTree[] };
+
 export type FilterComparator =
   | 'contains' | 'not_contains'
   | 'is' | 'not_is'
@@ -93,6 +97,7 @@ export interface FilterRule {
   enabled: boolean;
   matchType: 'all' | 'any';
   conditions: FilterCondition[];
+  conditionTree?: FilterConditionTree;
   actions: FilterAction[];
   stopProcessing: boolean;
   /**

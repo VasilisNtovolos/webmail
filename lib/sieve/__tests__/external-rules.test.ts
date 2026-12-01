@@ -84,11 +84,38 @@ describe('external rule preservation (issue #201)', () => {
       expect(result.rules[0].originLabel).toBe('External');
     });
 
-    it('parses anyof/allof conditions in external rules', () => {
+    it('parses anyof conditions in external rules', () => {
       const script = `require ["fileinto"];\n\nif anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com") {\n    fileinto "VIP";\n}\n`;
       const result = parseScript(script);
       expect(result.rules[0].matchType).toBe('any');
       expect(result.rules[0].conditions).toHaveLength(2);
+    });
+
+    it('parses allof conditions in external rules', () => {
+      const script = `require ["fileinto"];\n\nif allof(header :contains "From" "a@x.com", header :contains "From" "b@x.com") {\n    fileinto "VIP";\n}\n`;
+      const result = parseScript(script);
+      expect(result.rules[0].matchType).toBe('all');
+      expect(result.rules[0].conditions).toHaveLength(2);
+    });
+
+    it('preserves nested anyof inside allof', () => {
+      const script = `require ["fileinto"];\n\nif allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}\n`;
+      const result = parseScript(script);
+      expect(result.rules[0]).toMatchObject({
+        conditionTree: {
+          matchType: 'all',
+          children: [
+            {
+              matchType: 'any',
+              children: [
+                { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+                { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+              ],
+            },
+            { condition: { field: 'subject' } },
+          ],
+        },
+      });
     });
 
     it('parses negated conditions (not header :is)', () => {
