@@ -17,7 +17,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useEmailStore } from "@/stores/email-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import { toast } from "@/stores/toast-store";
-import type { FilterRule } from "@/lib/jmap/sieve-types";
+import type { FilterRule, FilterConditionTree } from "@/lib/jmap/sieve-types";
 import type { Mailbox } from "@/lib/jmap/types";
 import { forwardsAround, inRunOrder, worstCaseForwards } from "@/lib/filters/forward-limit";
 import { isPeriodBoundary, periodStatus, supportsPeriods } from "@/lib/sieve/period";
@@ -92,10 +92,14 @@ export function RuleSummary({ rule }: { rule: FilterRule }) {
       return formatCondition(node.condition);
     }
 
-    // Εδώ θα χειριστούμε την ομάδα. TODO
+    const childTexts = node.children.map(formatTree);
+    const joiner = node.matchType === "any" ? t("or") : t("and");
+    return `(${childTexts.join(` ${joiner} `)})`;
   };
 
-  const conditions = rule.conditions.slice(0, 2).map(formatCondition);
+  const conditions = rule.conditionTree
+    ? [formatTree(rule.conditionTree)]
+    : rule.conditions.slice(0, 2).map(formatCondition);
 
   const joiner = rule.matchType === "all" ? t("and") : t("or");
 
@@ -733,8 +737,8 @@ export function FilterSettings() {
                   onDrop={(e) => handleDrop(e, index)}
                   onDragEnd={handleDragEnd}
                   className={`flex flex-wrap items-start gap-x-3 gap-y-1 p-3 rounded-md border transition-colors sm:flex-nowrap ${dragOverIndex === index
-                      ? "border-primary bg-primary/5"
-                      : "border-border hover:bg-muted/50"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:bg-muted/50"
                     } ${!rule.enabled ? "opacity-60" : ""}`}
                 >
                   <div
