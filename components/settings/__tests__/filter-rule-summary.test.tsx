@@ -140,4 +140,7 @@ it('shows nested conditions in the expanded rule summary', () => {
   });
   const { container } = render(<VisualRuleSummary rule={nested} />);
   expect(container).toHaveTextContent('a@x.com');
+  expect(container).toHaveTextContent(
+    /\([^()]*a@x\.com”\s*or[^()]*b@x\.com”\s*\)\s*and[^()]*“invoice”/
+  );
 });

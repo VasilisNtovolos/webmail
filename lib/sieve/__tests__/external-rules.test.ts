@@ -99,7 +99,8 @@ describe('external rule preservation (issue #201)', () => {
     });
 
     it('preserves nested anyof inside allof', () => {
-      const script = `require ["fileinto"];\n\nif allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}\n`;
+      const originalBlock = `if allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), header :contains "Subject" "invoice") {fileinto  "VIP";}`;
+      const script = `require ["fileinto"];\n\n${originalBlock}`;
       const result = parseScript(script);
       expect(result.rules[0]).toMatchObject({
         conditionTree: {
@@ -116,6 +117,8 @@ describe('external rule preservation (issue #201)', () => {
           ],
         },
       });
+      const savedScript = generateScript([makeBulwarkRule(), ...result.rules]);
+      expect(savedScript).toContain(originalBlock);
     });
 
     it('parses negated conditions (not header :is)', () => {

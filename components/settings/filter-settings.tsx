@@ -143,6 +143,55 @@ export function VisualRuleSummary({ rule }: { rule: FilterRule }) {
 
   const joiner = rule.matchType === "all" ? t("and") : t("or");
   const matchLabel = rule.matchType === "all" ? t("match_all_conditions") : t("match_any_condition");
+  const renderCondition = (c: FilterRule["conditions"][number]) => {
+    const field = t(`condition_fields.${c.field}`);
+    // "All messages" says it all: no comparator, no value.
+    const everyMessage = c.field === "all";
+    const comparator = everyMessage ? null : t(`comparators.${c.comparator}`);
+    return (
+      <span className="inline-flex min-w-0 max-w-full items-baseline gap-1 px-1.5 py-px rounded-sm bg-muted/60 text-foreground">
+        <span className="shrink-0 font-medium text-blue-600 dark:text-blue-400">{field}</span>
+        {!everyMessage && <span className="shrink-0 text-muted-foreground">{comparator}</span>}
+        {!everyMessage && !(c.field === "attachment" && c.comparator === "has_any") && (
+          // The values of one condition stay in its chip, where "or"
+          // cannot be mistaken for the joiner between conditions. They
+          // wrap between each other under the first value, the "or"
+          // leading the next line; a single value too long for any
+          // line breaks inside itself instead of leaving the card.
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-foreground">
+            {(Array.isArray(c.value) ? c.value : [c.value]).map((v, k) => (
+              <span key={k} className="min-w-0 wrap-anywhere">
+                {k > 0 && (
+                  <span className="text-muted-foreground italic">{t("or")} </span>
+                )}
+                “{v}”
+              </span>
+            ))}
+          </span>
+        )}
+      </span>
+    );
+  };
+
+  const renderTree = (node: FilterConditionTree) => {
+    if ("condition" in node) {
+      return renderCondition(node.condition);
+    }
+    const renderedChildren = node.children.map(renderTree);
+    const groupJoiner = node.matchType === "any" ? t("or") : t("and");
+    return (
+      <span className="inline-flex flex-wrap items-baseline gap-1">
+        {"("}
+        {renderedChildren.map((child, i) => (
+          <span key={i} className="contents">
+            {i > 0 && <span className="italic">{groupJoiner}</span>}
+            {child}
+          </span>
+        ))}
+        {")"}
+      </span>
+    );
+  };
 
   return (
     <div className="mt-1.5 space-y-1 text-xs">
@@ -150,40 +199,14 @@ export function VisualRuleSummary({ rule }: { rule: FilterRule }) {
         <span className="text-[0.6875rem] font-semibold text-blue-500 dark:text-blue-400">
           {t("if")}
         </span>
-        {rule.conditions.map((c, i) => {
-          const field = t(`condition_fields.${c.field}`);
-          // "All messages" says it all: no comparator, no value.
-          const everyMessage = c.field === "all";
-          const comparator = everyMessage ? null : t(`comparators.${c.comparator}`);
-          return (
-            <span key={i} className="contents">
-              {i > 0 && (
-                <span className="text-[0.625rem] text-muted-foreground italic">{joiner}</span>
-              )}
-              <span className="inline-flex min-w-0 max-w-full items-baseline gap-1 px-1.5 py-px rounded-sm bg-muted/60 text-foreground">
-                <span className="shrink-0 font-medium text-blue-600 dark:text-blue-400">{field}</span>
-                {!everyMessage && <span className="shrink-0 text-muted-foreground">{comparator}</span>}
-                {!everyMessage && !(c.field === "attachment" && c.comparator === "has_any") && (
-                  // The values of one condition stay in its chip, where "or"
-                  // cannot be mistaken for the joiner between conditions. They
-                  // wrap between each other under the first value, the "or"
-                  // leading the next line; a single value too long for any
-                  // line breaks inside itself instead of leaving the card.
-                  <span className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-foreground">
-                    {(Array.isArray(c.value) ? c.value : [c.value]).map((v, k) => (
-                      <span key={k} className="min-w-0 wrap-anywhere">
-                        {k > 0 && (
-                          <span className="text-muted-foreground italic">{t("or")} </span>
-                        )}
-                        “{v}”
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
-            </span>
-          );
-        })}
+        {rule.conditionTree ? renderTree(rule.conditionTree) : rule.conditions.map((c, i) => (
+          <span key={i} className="contents">
+            {i > 0 && (
+              <span className="text-[0.625rem] text-muted-foreground italic">{joiner}</span>
+            )}
+            {renderCondition(c)}
+          </span>
+        ))}
         <span className="text-[0.625rem] text-muted-foreground italic">({matchLabel})</span>
       </div>
 
