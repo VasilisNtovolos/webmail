@@ -149,8 +149,11 @@ it('shows nested conditions in the expanded rule summary', () => {
 it('shows a nested spam rule from Sieve without metadata comments', () => {
   const script = `require ["fileinto"];\nif allof(\n  anyof(\n    header :contains "X-Spam-Tests" "SpamCop:SPAM",\n    header :contains "X-Spam-Tests" "FORGED:SPAM"\n  ),\n  true\n) {\n  fileinto "INBOX.Junk";\n  stop;\n}`;
   const result = parseScript(script);
+  expect(result.rules[0].stopProcessing).toBe(true);
   const { container } = render(<VisualRuleSummary rule={result.rules[0]} />);
+  expect(container).toHaveTextContent('X-Spam-Tests');
   expect(container).toHaveTextContent('INBOX.Junk');
+  expect(container).toHaveTextContent('action_types.stop');
   expect(container).toHaveTextContent(/SpamCop:SPAM”\s*or.*?FORGED:SPAM/);
   expect(container).toHaveTextContent(/FORGED:SPAM”\s*\)\s*and\s*condition_fields\.all/);
 });

@@ -144,7 +144,9 @@ export function VisualRuleSummary({ rule }: { rule: FilterRule }) {
   const joiner = rule.matchType === "all" ? t("and") : t("or");
   const matchLabel = rule.matchType === "all" ? t("match_all_conditions") : t("match_any_condition");
   const renderCondition = (c: FilterRule["conditions"][number]) => {
-    const field = t(`condition_fields.${c.field}`);
+    const field = c.field === "header" && c.headerName
+      ? c.headerName
+      : t(`condition_fields.${c.field}`);
     // "All messages" says it all: no comparator, no value.
     const everyMessage = c.field === "all";
     const comparator = everyMessage ? null : t(`comparators.${c.comparator}`);
@@ -193,6 +195,11 @@ export function VisualRuleSummary({ rule }: { rule: FilterRule }) {
     );
   };
 
+  const summaryActions: FilterRule["actions"] =
+    rule.stopProcessing && rule.actions.at(-1)?.type !== "stop"
+      ? [...rule.actions, { type: "stop" }]
+      : rule.actions;
+
   return (
     <div className="mt-1.5 space-y-1 text-xs">
       <div className="flex items-baseline gap-1.5 flex-wrap">
@@ -214,7 +221,7 @@ export function VisualRuleSummary({ rule }: { rule: FilterRule }) {
         <span className="text-[0.6875rem] font-semibold text-emerald-500 dark:text-emerald-400">
           {t("then")}
         </span>
-        {rule.actions.map((a, i) => {
+        {summaryActions.map((a, i) => {
           const action = t(`action_types.${a.type}`);
           return (
             <span key={i} className="contents">
