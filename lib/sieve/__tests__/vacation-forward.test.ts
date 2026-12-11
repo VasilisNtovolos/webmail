@@ -150,8 +150,9 @@ describe('vacation forwarding (parser)', () => {
     const handWritten = '# Vacation forwarding\nif true {\n    redirect "x@example.com";\n}\n';
     const parsed = parseScript(`${generate(null)}\n${handWritten}`);
     expect(parsed.vacationForward).toBeUndefined();
-    // Kept as someone else's block (it reads as neither rule nor Bulwark's).
-    expect(parsed.rules.some((r) => r.origin === 'opaque' && r.rawBlock?.includes('redirect "x@example.com"'))).toBe(true);
+    // The marker alone does not make this Bulwark's vacation forwarding block.
+    const rule = parsed.rules.find((r) => r.rawBlock?.includes(handWritten.trim()));
+    expect(rule?.origin).toBe('external');
   });
 
   it('keeps a block of someone else that only looks like its own', () => {

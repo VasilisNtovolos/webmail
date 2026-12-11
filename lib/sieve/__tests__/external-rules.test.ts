@@ -121,6 +121,29 @@ describe('external rule preservation (issue #201)', () => {
       expect(savedScript).toContain(originalBlock);
     });
 
+    it('reads true inside a nested external rule', () => {
+      const originalBlock = `if allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), true) {fileinto  "VIP";}`;
+      const script = `require ["fileinto"];\n\n${originalBlock}`;
+      const result = parseScript(script);
+      expect(result.rules[0]).toMatchObject({
+        conditionTree: {
+          matchType: 'all',
+          children: [
+            {
+              matchType: 'any',
+              children: [
+                { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+                { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+              ],
+            },
+            { condition: { field: 'all', comparator: 'any', value: '' } },
+          ],
+        },
+      });
+      const savedScript = generateScript([makeBulwarkRule(), ...result.rules]);
+      expect(savedScript).toContain(originalBlock);
+    });
+
     it('keeps the whole rule opaque when a nested test is not recognized', () => {
       const block = `if allof(anyof(header :contains "From" "a@x.com", exists "List-Id"), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}`;
       const result = parseScript(`require ["fileinto"];\n\n${block}`);
