@@ -129,6 +129,14 @@ describe('external rule preservation (issue #201)', () => {
       expect(result.rules[0]?.rawBlock).toContain(block);
     });
 
+    it('keeps a rule with an empty nested group opaque', () => {
+      const block = `if allof(anyof(), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+
+      expect(result.rules[0]?.origin).toBe('opaque');
+      expect(result.rules[0]?.rawBlock).toContain(block);
+    });
+
     it('parses negated conditions (not header :is)', () => {
       const script = `if not header :is "From" "spam@x.com" {\n    keep;\n}\n`;
       const result = parseScript(script);

@@ -597,12 +597,14 @@ function parseCondition(raw: string): { matchType: 'all' | 'any'; conditions: Fi
   }
   return { matchType, conditions };
 }
-//TODO WORK IN PROGRESS
+
+// Read nested groups for the summary only when the flat parser cannot represent them.
 function parseConditionTree(raw: string): FilterConditionTree | null {
   const s = raw.trim();
   const group = /^(allof|anyof)\s*\(([\s\S]*)\)$/.exec(s);
   if (group) {
     const parts = splitTopLevelComma(group[2]);
+    if (parts.length === 0) return null;
     const children: FilterConditionTree[] = [];
     for (const part of parts) {
       const child = parseConditionTree(part);
