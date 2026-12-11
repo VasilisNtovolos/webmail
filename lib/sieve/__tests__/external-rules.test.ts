@@ -121,6 +121,14 @@ describe('external rule preservation (issue #201)', () => {
       expect(savedScript).toContain(originalBlock);
     });
 
+    it('keeps the whole rule opaque when a nested test is not recognized', () => {
+      const block = `if allof(anyof(header :contains "From" "a@x.com", exists "List-Id"), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+
+      expect(result.rules[0]?.origin).toBe('opaque');
+      expect(result.rules[0]?.rawBlock).toContain(block);
+    });
+
     it('parses negated conditions (not header :is)', () => {
       const script = `if not header :is "From" "spam@x.com" {\n    keep;\n}\n`;
       const result = parseScript(script);
