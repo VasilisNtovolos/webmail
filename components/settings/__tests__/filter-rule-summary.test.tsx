@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { RuleSummary, VisualRuleSummary } from '../filter-settings';
 import type { FilterRule } from '@/lib/jmap/sieve-types';
+import { parseScript } from '@/lib/sieve/parser';
 
 // Keys as text, except one a locale leaves empty: Mongolian has no words of
 // its own for "starts with" (nor for "ends with").
@@ -143,4 +144,13 @@ it('shows nested conditions in the expanded rule summary', () => {
   expect(container).toHaveTextContent(
     /\([^()]*a@x\.com”\s*or[^()]*b@x\.com”\s*\)\s*and[^()]*“invoice”/
   );
+});
+
+it('shows a nested spam rule from Sieve without metadata comments', () => {
+  const script = `require ["fileinto"];\nif allof(\n  anyof(\n    header :contains "X-Spam-Tests" "SpamCop:SPAM",\n    header :contains "X-Spam-Tests" "FORGED:SPAM"\n  ),\n  true\n) {\n  fileinto "INBOX.Junk";\n  stop;\n}`;
+  const result = parseScript(script);
+  const { container } = render(<VisualRuleSummary rule={result.rules[0]} />);
+  expect(container).toHaveTextContent('INBOX.Junk');
+  expect(container).toHaveTextContent(/SpamCop:SPAM”\s*or.*?FORGED:SPAM/);
+  expect(container).toHaveTextContent(/FORGED:SPAM”\s*\)\s*and\s*condition_fields\.all/);
 });
