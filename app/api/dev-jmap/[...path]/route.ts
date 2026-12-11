@@ -218,7 +218,8 @@ const emails: MockEmail[] = [
     htmlBody: [{ partId: 'p2', blobId: 'blob-021', size: 9400, type: 'text/html' }],
     bodyValues: {
       p1: { value: 'SIDENOTE 47\nA weekly letter about the web, from Berlin\n\n---\n\nTHE COMPONENT MODEL SHIPPED AND NOBODY HAS TO CARE YET\n\nWasm components reached 1.0 last week. The spec is done, the toolchain is not, and that gap is the whole story.\n\nWhat you get today: a Rust crate and a JS host that can pass a record across the boundary without hand-writing glue. What you do not get: a debugger that survives the boundary, or a bundler that treats a component as a first-class input. If you are shipping a WASM module today you will keep hand-writing the glue for another year, and that is fine.\n\nThe part that matters long term is the interface types, not the packaging. Once two languages agree on what a string is, the argument moves somewhere more interesting.\n\n---\n\nCOOKIE BANNERS ARE STILL LEGAL THEATRE\n\nEvery serious analytics tool now measures without setting an identifier: aggregate at the edge, drop the raw log, and answer at the level of a page and a day instead of a person.\n\nWe ran Plausible, Umami and a self-hosted Matomo against the same fortnight of traffic. Session counts landed within 4% of each other. Where they differ is what they cannot tell you: none of them will follow a visitor across two weeks, which is the point.\n\nIf your dashboard has a funnel with six steps and a cohort retention chart, you are still identifying people. Say so in the privacy notice and stop pretending the banner covers it.\n\n---\n\nFIVE LINKS\n\n1. A write-up of a Postgres index that got slower after ANALYZE, with the plan output.\n2. The CSS working group minutes on anchor positioning. Short, and it settles the popover argument.\n3. Someone rewrote git bisect as a 90-line shell script. Useful mainly as a reading exercise.\n4. Notes from a team that moved 40 services off Kubernetes and back onto three machines.\n5. A tiny font renderer in 500 lines of C. The hinting section is worth the read on its own.\n\n---\n\nSidenote UG, Torstraße 12, 10119 Berlin\nYou get this because you signed up at sidenote.example.\nUnsubscribe: sidenote.example/unsubscribe' },
-      p2: { value: `<div style="margin:0;padding:36px 16px;background:#f2efe8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      p2: {
+        value: `<div style="margin:0;padding:36px 16px;background:#f2efe8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#fffdf9;">
   <tr><td style="padding:34px 40px 0 40px;">
@@ -308,7 +309,8 @@ const emails: MockEmail[] = [
     htmlBody: [{ partId: 'p2', blobId: 'blob-033', size: 5200, type: 'text/html' }],
     bodyValues: {
       p1: { value: 'Reservation LS-4419-BG is confirmed.\n\nVilla sul Lago, Via Roma 8, 22021 Bellagio (CO), Italy\n\nCheck-in: Saturday 28 March, from 15:00\nCheck-out: Monday 30 March, by 11:00\nGuests: 2\n\n2 nights x €175,00 ... €350,00\nCleaning fee ......... €25,00\nTassa di soggiorno ... €10,00\nTotal ................ €385,00\n\nPaid in full. Free cancellation until 21 March, 23:59 CET.\n\nThe key box code is in the attached voucher. Parking is behind the building, the gate remote is on the kitchen table.\n\nMarco, your host, reads messages between 08:00 and 21:00: +39 031 950 118.' },
-      p2: { value: `<div style="margin:0;padding:32px 16px;background:#eef1ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      p2: {
+        value: `<div style="margin:0;padding:32px 16px;background:#eef1ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
 <table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" style="width:580px;max-width:100%;background:#ffffff;">
   <tr><td style="padding:26px 34px;border-bottom:1px solid #e7e9e6;">
@@ -411,7 +413,8 @@ const emails: MockEmail[] = [
     htmlBody: [{ partId: 'p2', blobId: 'blob-070', size: 4600, type: 'text/html' }],
     bodyValues: {
       p1: { value: 'Guten Tag,\n\nInvoice NH-2026-0284 covers 1 to 28 February 2026 for customer 4181-2260.\n\nDedicated server AX41 ........ €41,20\nStorage box BX11 ............. €11,30\nManaged PostgreSQL ........... €47,10\nLoad balancer LB11 ........... €7,43\nFloating IPv4 (3) ............ €8,39\n\nNet ......................... €115,42\nVAT 19% ...................... €21,93\nTotal ....................... €137,35\n\nThe amount will be collected from IBAN DE** **** **** **** **60 01 on 12 March 2026, mandate NH-M-77213.\n\nThe PDF is attached and stays available in the console for ten years.\n\nMit freundlichen Grüßen\nNordhost GmbH' },
-      p2: { value: `<div style="margin:0;padding:32px 16px;background:#f1f2f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      p2: {
+        value: `<div style="margin:0;padding:32px 16px;background:#f1f2f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
 <table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dfe2e6;">
   <tr><td style="padding:24px 32px;background:#22303f;">
@@ -633,7 +636,8 @@ const emails: MockEmail[] = [
     htmlBody: [{ partId: 'p2', blobId: 'blob-061', size: 3900, type: 'text/html' }],
     bodyValues: {
       p1: { value: 'Build #482 failed on main.\n\nCommit  a3f9c21  fix: sanitize CSS in email bodies\nAuthor  Élise Moreau\nRan     42s on ubuntu-24.04, node 22\n\n247 passed, 2 failed, 0 skipped\n\nFAIL  lib/__tests__/email-sanitization.test.ts\n  x strips javascript: URLs from style attributes\n      expected: <div style="">\n      received: <div style="background:url(javascript:alert(1))">\n  x drops @import inside a nested style tag\n      expected 0 matches for /@import/, got 1\n\nLogs: https://ci.fjord-systems.example/runs/482' },
-      p2: { value: `<div style="margin:0;padding:28px 16px;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+      p2: {
+        value: `<div style="margin:0;padding:28px 16px;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
 <table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #e1e4e8;">
   <tr><td style="padding:16px 26px;background:#b62324;">
@@ -1072,7 +1076,8 @@ const PORTRAIT = (gender: 'men' | 'women', n: number) => `https://randomuser.me/
 
 const contacts = [
   // --- Personal address book ---
-  { id: 'contact-001', uid: 'urn:uuid:c0000001-0000-0000-0000-000000000001', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-001', uid: 'urn:uuid:c0000001-0000-0000-0000-000000000001', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Sophie' }, { kind: 'surname', value: 'Müller' }] },
     emails: { e1: { address: 'sophie@eurotech.example' } },
     phones: { p1: { number: '+49 30 8844 2200' } },
@@ -1081,7 +1086,8 @@ const contacts = [
     notes: { n1: { note: 'Frontend lead at EuroTech. Reviews quickly, comments at length.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 14), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-002', uid: 'urn:uuid:c0000002-0000-0000-0000-000000000002', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-002', uid: 'urn:uuid:c0000002-0000-0000-0000-000000000002', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Pierre' }, { kind: 'surname', value: 'Dubois' }] },
     emails: { e1: { address: 'pierre@dubois.example' } },
     phones: { p1: { number: '+33 1 42 68 53 00' } },
@@ -1090,7 +1096,8 @@ const contacts = [
     notes: { n1: { note: 'Product manager. Would rather have a call than a thread.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 23), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-003', uid: 'urn:uuid:c0000003-0000-0000-0000-000000000003', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-003', uid: 'urn:uuid:c0000003-0000-0000-0000-000000000003', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Chiara' }, { kind: 'surname', value: 'Rossi' }] },
     emails: { e1: { address: 'chiara@rossi.example' } },
     phones: { p1: { number: '+39 02 7634 5678' } },
@@ -1099,7 +1106,8 @@ const contacts = [
     notes: { n1: { note: 'UX designer. Sends mockups as PDFs and will not be talked out of it.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 40), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-004', uid: 'urn:uuid:c0000004-0000-0000-0000-000000000004', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-004', uid: 'urn:uuid:c0000004-0000-0000-0000-000000000004', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Karel' }, { kind: 'surname', value: 'de Vries' }] },
     emails: { e1: { address: 'karel@devries.example' } },
     phones: { p1: { number: '+31 20 555 0142' } },
@@ -1107,7 +1115,8 @@ const contacts = [
     notes: { n1: { note: 'Backend developer. Filed half of our open issues, most of them valid.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 45), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-005', uid: 'urn:uuid:c0000005-0000-0000-0000-000000000005', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-005', uid: 'urn:uuid:c0000005-0000-0000-0000-000000000005', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Lars' }, { kind: 'surname', value: 'Johansson' }] },
     emails: { e1: { address: 'lars.johansson@fjord-systems.example' } },
     phones: { p1: { number: '+46 8 123 456 78' } },
@@ -1116,7 +1125,8 @@ const contacts = [
     notes: { n1: { note: 'Tech lead in Stockholm. Nothing after 15:00 his time.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 61), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-006', uid: 'urn:uuid:c0000006-0000-0000-0000-000000000006', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-006', uid: 'urn:uuid:c0000006-0000-0000-0000-000000000006', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Élise' }, { kind: 'surname', value: 'Moreau' }] },
     emails: { e1: { address: 'elise.moreau@fjord-systems.example' } },
     phones: { p1: { number: '+33 6 12 34 56 78' } },
@@ -1125,7 +1135,8 @@ const contacts = [
     notes: { n1: { note: 'Backend developer, remote from Paris. Overlaps with Stockholm until 17:00.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 29), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-007', uid: 'urn:uuid:c0000007-0000-0000-0000-000000000007', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-007', uid: 'urn:uuid:c0000007-0000-0000-0000-000000000007', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Francesco' }, { kind: 'surname', value: 'Bianchi' }] },
     emails: { e1: { address: 'francesco@bianchi.example' } },
     phones: { p1: { number: '+39 06 9876 5432' } },
@@ -1133,7 +1144,8 @@ const contacts = [
     notes: { n1: { note: 'Old university friend. Runs a bookshop in Rome and still argues about type systems.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 72), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-008', uid: 'urn:uuid:c0000008-0000-0000-0000-000000000008', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-008', uid: 'urn:uuid:c0000008-0000-0000-0000-000000000008', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Astrid' }, { kind: 'surname', value: 'van der Berg' }] },
     emails: { e1: { address: 'astrid@berglabs.example' } },
     phones: { p1: { number: '+31 70 362 4242' } },
@@ -1142,7 +1154,8 @@ const contacts = [
     notes: { n1: { note: 'Solutions architect. Keeps the service diagram, ask her before drawing another one.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 58), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-009', uid: 'urn:uuid:c0000009-0000-0000-0000-000000000009', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-009', uid: 'urn:uuid:c0000009-0000-0000-0000-000000000009', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Henrik' }, { kind: 'surname', value: 'Nielsen' }] },
     emails: { e1: { address: 'henrik@nielsen-konsult.example' } },
     phones: { p1: { number: '+45 33 42 42 42' } },
@@ -1151,7 +1164,8 @@ const contacts = [
     notes: { n1: { note: 'Freelance SRE. On call for our deployment windows, invoices monthly.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 35), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-010', uid: 'urn:uuid:c0000010-0000-0000-0000-000000000010', addressBookIds: { 'ab-1': true }, kind: 'individual',
+  {
+    id: 'contact-010', uid: 'urn:uuid:c0000010-0000-0000-0000-000000000010', addressBookIds: { 'ab-1': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Isabelle' }, { kind: 'surname', value: 'Martin' }] },
     emails: { e1: { address: 'isabelle.martin@sorbonne.example' } },
     phones: { p1: { number: '+33 1 44 27 42 42' } },
@@ -1161,7 +1175,8 @@ const contacts = [
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 63), mediaType: 'image/jpeg' } },
   },
   // --- Work address book ---
-  { id: 'contact-011', uid: 'urn:uuid:c0000011-0000-0000-0000-000000000011', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-011', uid: 'urn:uuid:c0000011-0000-0000-0000-000000000011', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Jacques' }, { kind: 'surname', value: 'Lefèvre' }] },
     emails: { e1: { address: 'jacques@lefevre-avocats.example' } },
     phones: { p1: { number: '+33 1 53 67 42 00' } },
@@ -1170,7 +1185,8 @@ const contacts = [
     notes: { n1: { note: 'Contract and IP law. Bills in six-minute units, so keep the email short.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 81), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-012', uid: 'urn:uuid:c0000012-0000-0000-0000-000000000012', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-012', uid: 'urn:uuid:c0000012-0000-0000-0000-000000000012', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Katrin' }, { kind: 'surname', value: 'Bauer' }] },
     emails: { e1: { address: 'katrin.bauer@charite.example' } },
     phones: { p1: { number: '+49 30 450 570 000' } },
@@ -1179,7 +1195,8 @@ const contacts = [
     notes: { n1: { note: 'Organises the Berlin team evenings. Books everything three months ahead.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 26), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-013', uid: 'urn:uuid:c0000013-0000-0000-0000-000000000013', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-013', uid: 'urn:uuid:c0000013-0000-0000-0000-000000000013', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Liam' }, { kind: 'surname', value: 'Ó Donaill' }] },
     emails: { e1: { address: 'liam.odonaill@finanz.example' } },
     phones: { p1: { number: '+353 1 677 4242' } },
@@ -1188,7 +1205,8 @@ const contacts = [
     notes: { n1: { note: 'Finance lead in Dublin. Wants the numbers before the meeting, not during it.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 19), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-014', uid: 'urn:uuid:c0000014-0000-0000-0000-000000000014', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-014', uid: 'urn:uuid:c0000014-0000-0000-0000-000000000014', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'María' }, { kind: 'surname', value: 'García' }] },
     emails: { e1: { address: 'maria@garcia-design.example' } },
     phones: { p1: { number: '+34 91 420 4242' } },
@@ -1197,7 +1215,8 @@ const contacts = [
     notes: { n1: { note: 'Brand designer. Owns the Figma library, ask before inventing a shade.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 50), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-015', uid: 'urn:uuid:c0000015-0000-0000-0000-000000000015', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-015', uid: 'urn:uuid:c0000015-0000-0000-0000-000000000015', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Nils' }, { kind: 'surname', value: 'Andersson' }] },
     emails: { e1: { address: 'nils@digitaal.example' } },
     phones: { p1: { number: '+31 20 624 8815' } },
@@ -1206,7 +1225,8 @@ const contacts = [
     notes: { n1: { note: 'Platform engineer. Knows where the old DNS records are buried.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 57), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-016', uid: 'urn:uuid:c0000016-0000-0000-0000-000000000016', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-016', uid: 'urn:uuid:c0000016-0000-0000-0000-000000000016', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Olivia' }, { kind: 'surname', value: 'Kowalska' }] },
     emails: { e1: { address: 'olivia@kowalska-marketing.example' } },
     phones: { p1: { number: '+48 22 505 4242' } },
@@ -1215,7 +1235,8 @@ const contacts = [
     notes: { n1: { note: 'Marketing strategist. Runs the campaign reporting.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 71), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-017', uid: 'urn:uuid:c0000017-0000-0000-0000-000000000017', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-017', uid: 'urn:uuid:c0000017-0000-0000-0000-000000000017', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Pádraig' }, { kind: 'surname', value: 'Murphy' }] },
     emails: { e1: { address: 'padraig@murphy-bau.example' } },
     phones: { p1: { number: '+353 86 123 4242' } },
@@ -1224,7 +1245,8 @@ const contacts = [
     notes: { n1: { note: 'Runs the Dublin office fit-out. Reachable by phone, not by email.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 93), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-018', uid: 'urn:uuid:c0000018-0000-0000-0000-000000000018', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-018', uid: 'urn:uuid:c0000018-0000-0000-0000-000000000018', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Raquel' }, { kind: 'surname', value: 'Ferreira' }] },
     emails: { e1: { address: 'raquel@ferreira-media.example' } },
     phones: { p1: { number: '+351 21 342 4242' } },
@@ -1233,7 +1255,8 @@ const contacts = [
     notes: { n1: { note: 'Media consultant. Handles press for the Lisbon launch.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 82), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-019', uid: 'urn:uuid:c0000019-0000-0000-0000-000000000019', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-019', uid: 'urn:uuid:c0000019-0000-0000-0000-000000000019', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Sébastien' }, { kind: 'surname', value: 'Dumont' }] },
     emails: { e1: { address: 'sebastien@dumont-conseil.example' } },
     phones: { p1: { number: '+32 2 555 4242' } },
@@ -1242,7 +1265,8 @@ const contacts = [
     notes: { n1: { note: 'Strategy consultant in Brussels. Good on procurement questions.' } },
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('men', 4), mediaType: 'image/jpeg' } },
   },
-  { id: 'contact-020', uid: 'urn:uuid:c0000020-0000-0000-0000-000000000020', addressBookIds: { 'ab-2': true }, kind: 'individual',
+  {
+    id: 'contact-020', uid: 'urn:uuid:c0000020-0000-0000-0000-000000000020', addressBookIds: { 'ab-2': true }, kind: 'individual',
     name: { components: [{ kind: 'given', value: 'Annika' }, { kind: 'surname', value: 'Lindgren' }] },
     emails: { e1: { address: 'annika@lindgren.example' }, e2: { address: 'annika.personal@proton.example' } },
     phones: { p1: { number: '+46 70 123 4242' } },
@@ -1253,17 +1277,20 @@ const contacts = [
     media: { photo1: { kind: 'photo' as const, uri: PORTRAIT('women', 36), mediaType: 'image/jpeg' } },
   },
   // --- Groups ---
-  { id: 'contact-group-001', addressBookIds: { 'ab-1': true }, kind: 'group' as const,
+  {
+    id: 'contact-group-001', addressBookIds: { 'ab-1': true }, kind: 'group' as const,
     uid: 'urn:uuid:g0000001-0000-0000-0000-000000000001',
     name: { components: [{ kind: 'given' as const, value: 'Fjord Systems Team' }], isOrdered: true },
     members: { 'urn:uuid:c0000005-0000-0000-0000-000000000005': true, 'urn:uuid:c0000006-0000-0000-0000-000000000006': true },
   },
-  { id: 'contact-group-002', addressBookIds: { 'ab-1': true }, kind: 'group' as const,
+  {
+    id: 'contact-group-002', addressBookIds: { 'ab-1': true }, kind: 'group' as const,
     uid: 'urn:uuid:g0000002-0000-0000-0000-000000000002',
     name: { components: [{ kind: 'given' as const, value: 'Design Friends' }], isOrdered: true },
     members: { 'urn:uuid:c0000003-0000-0000-0000-000000000003': true, 'urn:uuid:c0000007-0000-0000-0000-000000000007': true },
   },
-  { id: 'contact-group-003', addressBookIds: { 'ab-2': true }, kind: 'group' as const,
+  {
+    id: 'contact-group-003', addressBookIds: { 'ab-2': true }, kind: 'group' as const,
     uid: 'urn:uuid:g0000003-0000-0000-0000-000000000003',
     name: { components: [{ kind: 'given' as const, value: 'Legal & Finance' }], isOrdered: true },
     members: { 'urn:uuid:c0000011-0000-0000-0000-000000000011': true, 'urn:uuid:c0000013-0000-0000-0000-000000000013': true },
@@ -2153,7 +2180,7 @@ function handleCalendarEventQuery(args: MethodArgs, callId: string): MethodResul
 }
 
 function handleSieveScriptGet(_args: MethodArgs, callId: string): MethodResult {
-  return ['SieveScript/get', { accountId: ACCOUNT_ID, state: nextState(), list: [], notFound: [] }, callId];
+  return ['SieveScript/get', { accountId: ACCOUNT_ID, state: nextState(), list: [{ id: 'demo-sieve', name: 'Demo spam rule', blobId: 'demo-sieve-blob', isActive: true }], notFound: [] }, callId];
 }
 
 function handlePushSubscriptionGet(args: MethodArgs, callId: string): MethodResult {
@@ -2727,6 +2754,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const segments = joined.split('/');
     // segments: ['download', accountId, blobId, name]
     const blobId = segments[2] || 'unknown';
+    if (blobId === 'demo-sieve-blob') {
+      const script = `require ["fileinto"];\nif allof(anyof(header :contains "X-Spam-Tests" "SpamCop:SPAM", header :contains "X-Spam-Tests" "FORGED:SPAM"), true) {\n  fileinto "INBOX.Junk";\n  stop;\n}`;
+      return new Response(script, {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
     const name = decodeURIComponent(segments[3] || 'attachment');
     const accept = new URL(request.url).searchParams.get('accept') || 'application/octet-stream';
 
