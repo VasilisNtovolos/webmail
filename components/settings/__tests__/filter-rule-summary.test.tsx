@@ -28,6 +28,29 @@ const rule = (overrides: Partial<FilterRule>): FilterRule => ({
 const line = (r: FilterRule) => render(<RuleSummary rule={r} />).container.textContent;
 
 describe('filter rule summary', () => {
+  it('shows nested conditions with parentheses in the rule summary', () => {
+    const nested = rule({
+      origin: 'external',
+      actions: [{ type: 'move', value: 'VIP' }],
+      conditionTree: {
+        matchType: 'all',
+        children: [
+          {
+            matchType: 'any',
+            children: [
+              { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+              { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+            ],
+          },
+          { condition: { field: 'subject', comparator: 'contains', value: 'invoice' } }
+        ],
+      },
+    });
+    expect(line(nested)).toContain(
+      '(condition_fields.from a@x.com or condition_fields.from b@x.com) and condition_fields.subject invoice'
+    );
+  });
+
   it('names the values without quotes, the last one after "or", and the folder by its own name', () => {
     expect(line(rule({
       conditions: [{ field: 'from', comparator: 'contains', value: ['autoscout24.com', 'gebrauchtwagen.expert', 'webmobil24.com'] }],

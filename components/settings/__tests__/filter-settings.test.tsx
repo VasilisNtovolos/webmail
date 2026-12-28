@@ -40,8 +40,8 @@ const initial = {
 };
 
 beforeEach(() => {
-  useAuthStore.setState({ client: { updateSieveScript: vi.fn(async () => {}), getSieveAccountId: () => 'primary' } as never });
-  useEmailStore.setState({ fetchMailboxes: vi.fn(async () => {}) as never });
+  useAuthStore.setState({ client: { updateSieveScript: vi.fn(async () => { }), getSieveAccountId: () => 'primary' } as never });
+  useEmailStore.setState({ fetchMailboxes: vi.fn(async () => { }) as never });
 });
 
 afterEach(() => {
@@ -68,7 +68,7 @@ describe('the filters page while things happen in the background', () => {
       selectedAccountId: 'primary',
       loadedFrom: { client: useAuthStore.getState().client!, accountId: 'primary' },
       sieveCapabilities: CAPABILITIES,
-      selectAccount: vi.fn(async () => {}),
+      selectAccount: vi.fn(async () => { }),
     });
   });
 
@@ -167,7 +167,7 @@ describe('the redirect limit on the filters page', () => {
       selectedAccountId: 'primary',
       loadedFrom: { client: useAuthStore.getState().client!, accountId: 'primary' },
       sieveCapabilities: CAPABILITIES,
-      selectAccount: vi.fn(async () => {}),
+      selectAccount: vi.fn(async () => { }),
     });
     render(<FilterSettings />);
   }
@@ -341,7 +341,7 @@ describe('what else is in the script', () => {
       selectedAccountId: 'primary',
       sieveCapabilities: { ...CAPABILITIES, sieveExtensions: [...CAPABILITIES.sieveExtensions, 'include'] },
       loadedFrom: { client: useAuthStore.getState().client!, accountId: 'primary' },
-      selectAccount: vi.fn(async () => {}),
+      selectAccount: vi.fn(async () => { }),
     });
     render(<FilterSettings />);
   }
@@ -425,14 +425,14 @@ describe('what else is in the script', () => {
   it('has nothing to say about the server\'s script while the reply is off', async () => {
     scripts = { managed: 'require ["vacation"];\nset "d" "$";\nif false {\nvacation "Away";\n}\n' };
     open(including('managed'));
-    await act(async () => {});
+    await act(async () => { });
     expect(useAuthStore.getState().client!.getSieveScriptContent).toHaveBeenCalled();
     expect(screen.queryByTestId('script-parts')).toBeNull();
   });
 
   it('switches the reply itself off with its script, and Undo brings both back', async () => {
     const update = vi.fn(async () => true);
-    useVacationStore.setState({ isSupported: true, isEnabled: true, fetchVacationResponse: vi.fn(async () => {}), updateVacationResponse: update });
+    useVacationStore.setState({ isSupported: true, isEnabled: true, fetchVacationResponse: vi.fn(async () => { }), updateVacationResponse: update });
     scripts = { managed: 'vacation "Away";' };
     open(including('managed'));
     await waitFor(() => expect(part('vacation-script')).not.toBeNull());
@@ -458,6 +458,18 @@ describe('what else is in the script', () => {
     fireEvent.click(removeButton('vacation-reply'));
     await waitFor(() => expect(uploads).toHaveLength(2));
     expect(uploads[1]).not.toContain('Away');
+  });
+
+  it('shows a summary for a nested external rule', () => {
+    open('require ["fileinto"];\n\nif allof(anyof(header :contains "X-Spam-Tests" "SpamCop:SPAM", header :contains "X-Spam-Tests" "FORGED:SPAM"), true) {\n    fileinto "INBOX.Junk";\n    stop;\n}\n');
+
+    const row = screen.getByTestId('filter-rule');
+    const summary = within(row).getByTestId('rule-summary');
+
+    expect(summary).toHaveTextContent('X-Spam-Tests');
+    expect(summary).toHaveTextContent('SpamCop:SPAM');
+    expect(summary).toHaveTextContent('FORGED:SPAM');
+    expect(summary).toHaveTextContent('INBOX.Junk');
   });
 
   it('says what a block written by hand does, and removes it', async () => {
@@ -488,7 +500,7 @@ describe('a rule saved without a name', () => {
         rules: [rule('auto', 'condition_fields.from news@acme.example → Star message'), rule('named', 'Acme news')],
         isSupported: true, isLoading: false, isOpaque: false, activeScriptId: 'script-1',
         selectedAccountId: 'primary',
-        loadedFrom: { client: useAuthStore.getState().client!, accountId: 'primary' }, selectAccount: vi.fn(async () => {}),
+        loadedFrom: { client: useAuthStore.getState().client!, accountId: 'primary' }, selectAccount: vi.fn(async () => { }),
       });
       render(<FilterSettings />);
       const [auto, named] = screen.getAllByTestId('filter-rule');

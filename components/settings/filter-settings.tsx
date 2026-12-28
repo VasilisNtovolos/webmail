@@ -20,7 +20,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useEmailStore } from "@/stores/email-store";
 import { useSettingsStore } from "@/stores/settings-store";
 import { toast } from "@/stores/toast-store";
-import type { FilterAction, FilterCondition, FilterRule } from "@/lib/jmap/sieve-types";
+import type { FilterAction, FilterCondition, FilterConditionTree, FilterRule } from "@/lib/jmap/sieve-types";
 import type { Mailbox } from "@/lib/jmap/types";
 import { forwardsAround, inRunOrder, worstCaseForwards } from "@/lib/filters/forward-limit";
 import { isPeriodBoundary, periodStatus, periodTests, supportsPeriods } from "@/lib/sieve/period";
@@ -136,6 +136,18 @@ export function RuleSummary({ rule, primary = false }: { rule: FilterRule; prima
     return [field, comparison, values(c.value)].filter(Boolean).join(" ");
   };
 
+  const formatTree = (node: FilterConditionTree): string => {
+    if ("condition" in node) {
+      return condition(node.condition);
+    }
+
+    const children = node.children.map(formatTree);
+    const groupJoiner = node.matchType === "all" ? t("and") : t("or");
+    const joined = children.join(` ${groupJoiner} `);
+
+    return `(${joined})`;
+  };
+
   const action = (a: FilterAction): ReactNode => {
     const label = t(`action_types.${a.type}`);
     if ((a.type === "move" || a.type === "copy") && a.value) {
@@ -155,7 +167,9 @@ export function RuleSummary({ rule, primary = false }: { rule: FilterRule; prima
 
   return (
     <p className={cn("text-sm break-words", primary ? "text-foreground" : "text-muted-foreground")} data-testid="rule-summary">
-      {rule.conditions.map(condition).join(joiner)}
+      {rule.conditionTree
+        ? formatTree(rule.conditionTree)
+        : rule.conditions.map(condition).join(joiner)}
       {" "}<ArrowRight className="mx-0.5 inline w-3.5 h-3.5" aria-label={t("then")} />{" "}
       {shownActions.map((a, i) => (
         <span key={i}>
@@ -1120,7 +1134,10 @@ function AccountFilters({ managedAccountId }: { managedAccountId: string | null 
           <ul className="border-t border-border" aria-label={t("rule_list")}>
             {rules.map((rule, index) => {
               const readonly = isReadonlyRule(rule);
-              const summarised = rule.conditions.length > 0 && rule.actions.length > 0 && rule.origin !== "opaque";
+              const summarised =
+                (rule.conditions.length > 0 || rule.conditionTree !== undefined) &&
+                rule.actions.length > 0 &&
+                rule.origin !== "opaque";
               // A rule nobody named carries the sentence the editor made of it: the summary says the same, once.
               const unnamed = summarised && isAutomaticRuleName(rule, t);
               const script = rule.rawBlock?.trim();
