@@ -45,6 +45,17 @@ describe('body tests in a script without metadata', () => {
 
 describe('external rule preservation (issue #201)', () => {
   describe('parser - external rule recognition', () => {
+    it('reads "if true" as an every-message condition', () => {
+      const script = `require ["fileinto"];\n\nif true {\n    fileinto "INBOX";\n}\n`;
+      const result = parseScript(script);
+      expect(result.rules[0].conditions).toEqual([
+        { field: 'all', comparator: 'any', value: '' },
+      ]);
+      expect(result.rules[0].actions).toEqual([
+        { type: 'move', value: 'INBOX' },
+      ]);
+    });
+
     it('parses a Roundcube-style rule with "# rule:[Name]" comment', () => {
       const script = `require ["fileinto"];\n\n# rule:[Archive Newsletters]\nif header :contains "List-Id" "news" {\n    fileinto "Newsletters";\n}\n`;
       const result = parseScript(script);

@@ -588,6 +588,10 @@ function parseAtom(raw: string): FilterCondition | null {
   let s = raw.trim();
   let negated = false;
 
+  if (s.toLowerCase() === 'true') {
+    return { field: 'all', comparator: 'any', value: '' };
+  }
+
   if (/^not\b/.test(s)) {
     negated = true;
     s = s.replace(/^not\s*/, '').trim();

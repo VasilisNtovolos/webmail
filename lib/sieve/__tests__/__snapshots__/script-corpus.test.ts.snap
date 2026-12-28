@@ -6139,13 +6139,23 @@ exports[`Sieve script corpus > script 40 parses and writes back as before 1`] = 
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "keep",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
-        "name": "External rule 1",
-        "origin": "opaque",
+        "name": "Rule 1",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "if true { keep; }",
         "stopProcessing": false,
@@ -6157,13 +6167,23 @@ exports[`Sieve script corpus > script 40 parses and writes back as before 1`] = 
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "keep",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
-        "name": "External rule 1",
-        "origin": "opaque",
+        "name": "Rule 1",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "
 
@@ -11092,13 +11112,23 @@ exports[`Sieve script corpus > script 123 parses and writes back as before 1`] =
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "mark_read",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
-        "name": "External rule 1",
-        "origin": "opaque",
+        "name": "Rule 1",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "if true {
     addflag "\\\\Seen";
@@ -11112,13 +11142,23 @@ exports[`Sieve script corpus > script 123 parses and writes back as before 1`] =
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "mark_read",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
-        "name": "External rule 1",
-        "origin": "opaque",
+        "name": "Rule 1",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "
 
@@ -13139,13 +13179,24 @@ exports[`Sieve script corpus > script 171 parses and writes back as before 1`] =
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "forward",
+            "value": "x@example.com",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
         "name": "Vacation forwarding",
-        "origin": "opaque",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "# Vacation forwarding
 if true {
@@ -13160,13 +13211,24 @@ if true {
     "isOpaque": false,
     "rules": [
       {
-        "actions": [],
-        "conditions": [],
+        "actions": [
+          {
+            "type": "forward",
+            "value": "x@example.com",
+          },
+        ],
+        "conditions": [
+          {
+            "comparator": "any",
+            "field": "all",
+            "value": "",
+          },
+        ],
         "enabled": true,
         "id": "ext-0",
         "matchType": "all",
         "name": "Vacation forwarding",
-        "origin": "opaque",
+        "origin": "external",
         "originLabel": "External",
         "rawBlock": "
 
