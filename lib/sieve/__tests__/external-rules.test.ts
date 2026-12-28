@@ -56,6 +56,66 @@ describe('external rule preservation (issue #201)', () => {
       ]);
     });
 
+    it('preserves nested anyof inside allof', () => {
+      const originalBlock = `if allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), header :contains "Subject" "invoice") {fileinto  "VIP";}`;
+      const script = `require ["fileinto"];\n\n${originalBlock}`;
+      const result = parseScript(script);
+      expect(result.rules[0]).toMatchObject({
+        origin: 'external',
+        conditions: [],
+        actions: [{ type: 'move', value: 'VIP' }],
+        conditionTree: {
+          matchType: 'all',
+          children: [
+            {
+              matchType: 'any',
+              children: [
+                { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+                { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+              ],
+            },
+            { condition: { field: 'subject', comparator: 'contains', value: 'invoice' } },
+          ],
+        },
+      });
+      const savedScript = generateScript([makeBulwarkRule(), ...result.rules]);
+      expect(savedScript).toContain(originalBlock);
+    });
+
+    it('reads true inside a nested external rule', () => {
+      const originalBlock = `if allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), true) {fileinto  "VIP";}`;
+      const script = `require ["fileinto"];\n\n${originalBlock}`;
+      const result = parseScript(script);
+      expect(result.rules[0]).toMatchObject({
+        conditionTree: {
+          matchType: 'all',
+          children: [
+            {
+              matchType: 'any',
+              children: [
+                { condition: { field: 'from', comparator: 'contains', value: 'a@x.com' } },
+                { condition: { field: 'from', comparator: 'contains', value: 'b@x.com' } },
+              ],
+            },
+            { condition: { field: 'all', comparator: 'any', value: '' } },
+          ],
+        },
+      });
+      const savedScript = generateScript([makeBulwarkRule(), ...result.rules]);
+      expect(savedScript).toContain(originalBlock);
+    });
+
+    it.each([
+      ['an unsupported nested test', 'anyof(header :contains "From" "a@x.com", exists "List-Id")'],
+      ['an empty nested group', 'anyof()'],
+    ])('keeps the whole rule opaque with %s', (_description, nested) => {
+      const block = `if allof(${nested}, header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+
+      expect(result.rules[0]?.origin).toBe('opaque');
+      expect(result.rules[0]?.rawBlock).toContain(block);
+    });
+
     it('parses a Roundcube-style rule with "# rule:[Name]" comment', () => {
       const script = `require ["fileinto"];\n\n# rule:[Archive Newsletters]\nif header :contains "List-Id" "news" {\n    fileinto "Newsletters";\n}\n`;
       const result = parseScript(script);

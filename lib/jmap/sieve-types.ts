@@ -58,6 +58,10 @@ export interface FilterCondition {
   headerName?: string;
 }
 
+export type FilterConditionTree =
+  | { condition: FilterCondition }
+  | { matchType: 'all' | 'any'; children: FilterConditionTree[] };
+
 export interface FilterAction {
   type: FilterActionType;
   value?: string;
@@ -78,6 +82,7 @@ export interface FilterRule {
   enabled: boolean;
   matchType: 'all' | 'any';
   conditions: FilterCondition[];
+  conditionTree?: FilterConditionTree;
   actions: FilterAction[];
   stopProcessing: boolean;
   /**
