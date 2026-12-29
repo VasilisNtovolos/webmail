@@ -163,6 +163,9 @@ export function RuleSummary({ rule, primary = false }: { rule: FilterRule; prima
   const joiner = ` ${rule.matchType === "all" ? t("and") : t("or")} `;
   // Several forwards are one action with several addresses.
   const shownActions = rule.actions.filter((a, i) => a.type !== "forward" || rule.actions.findIndex((b) => b.type === "forward") === i);
+  if (rule.origin === "external" && rule.stopProcessing && !shownActions.some(a => a.type === "stop")) {
+    shownActions.push({ type: "stop" });
+  }
   const forwards = rule.actions.filter((a) => a.type === "forward").map((a) => a.value ?? "");
 
   return (
