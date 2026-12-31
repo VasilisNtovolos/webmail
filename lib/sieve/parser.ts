@@ -768,6 +768,11 @@ function parseIfBlockToRule(block: TopBlock, idPrefix: string, index: number): F
   const conditionTree = cond === null ? parseConditionTree(condStr) : undefined;
   if ((!cond || cond.conditions.length === 0) && !conditionTree) return null;
 
+  const treeMatchType =
+    conditionTree && 'matchType' in conditionTree
+      ? conditionTree.matchType
+      : 'all';
+
   const actionStmts = splitStatements(bodyStr);
   const actions: FilterAction[] = [];
   for (const st of actionStmts) {
@@ -794,7 +799,7 @@ function parseIfBlockToRule(block: TopBlock, idPrefix: string, index: number): F
     id: `${idPrefix}-${index}`,
     name,
     enabled: true,
-    matchType: cond?.matchType ?? (conditionTree && 'matchType' in conditionTree ? conditionTree.matchType : 'all'),
+    matchType: cond?.matchType ?? treeMatchType,
     conditions: cond?.conditions ?? [],
     ...(conditionTree ? { conditionTree } : {}),
     actions,

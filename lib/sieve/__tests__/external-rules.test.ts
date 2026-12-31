@@ -82,6 +82,30 @@ describe('external rule preservation (issue #201)', () => {
       expect(savedScript).toContain(originalBlock);
     });
 
+    it('preserves nested allof inside anyof', () => {
+      const block = `if anyof(allof(header :contains "From" "billy@example.com", header :contains "To" "edunet.gr"), header :contains "Subject" "invoice") {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+      expect(result.rules[0]).toMatchObject({
+        origin: 'external',
+        matchType: 'any',
+        conditions: [],
+        actions: [{ type: 'move', value: 'VIP' }],
+        conditionTree: {
+          matchType: 'any',
+          children: [
+            {
+              matchType: 'all',
+              children: [
+                { condition: { field: 'from', comparator: 'contains', value: 'billy@example.com' } },
+                { condition: { field: 'to', comparator: 'contains', value: 'edunet.gr' } },
+              ],
+            },
+            { condition: { field: 'subject', comparator: 'contains', value: 'invoice' } },
+          ],
+        },
+      });
+    });
+
     it('reads true inside a nested external rule', () => {
       const originalBlock = `if allof(anyof(header :contains "From" "a@x.com", header :contains "From" "b@x.com"), true) {fileinto  "VIP";}`;
       const script = `require ["fileinto"];\n\n${originalBlock}`;
