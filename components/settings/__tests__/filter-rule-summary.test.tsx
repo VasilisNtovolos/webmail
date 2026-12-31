@@ -46,8 +46,8 @@ describe('filter rule summary', () => {
         ],
       },
     });
-    expect(line(nested)).toContain(
-      '(condition_fields.from a@x.com or condition_fields.from b@x.com) and condition_fields.subject invoice'
+    expect(line(nested)).toBe(
+      '(condition_fields.from a@x.com or condition_fields.from b@x.com) and condition_fields.subject invoice  action_types.move VIP'
     );
   });
 

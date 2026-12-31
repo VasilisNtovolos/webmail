@@ -136,16 +136,16 @@ export function RuleSummary({ rule, primary = false }: { rule: FilterRule; prima
     return [field, comparison, values(c.value)].filter(Boolean).join(" ");
   };
 
-  const formatTree = (node: FilterConditionTree): string => {
+  const formatTree = (node: FilterConditionTree, isRoot = false): string => {
     if ("condition" in node) {
       return condition(node.condition);
     }
 
-    const children = node.children.map(formatTree);
+    const children = node.children.map(child => formatTree(child));
     const groupJoiner = node.matchType === "all" ? t("and") : t("or");
     const joined = children.join(` ${groupJoiner} `);
 
-    return `(${joined})`;
+    return isRoot ? joined : `(${joined})`;
   };
 
   const action = (a: FilterAction): ReactNode => {
@@ -171,7 +171,7 @@ export function RuleSummary({ rule, primary = false }: { rule: FilterRule; prima
   return (
     <p className={cn("text-sm break-words", primary ? "text-foreground" : "text-muted-foreground")} data-testid="rule-summary">
       {rule.conditionTree
-        ? formatTree(rule.conditionTree)
+        ? formatTree(rule.conditionTree, true)
         : rule.conditions.map(condition).join(joiner)}
       {" "}<ArrowRight className="mx-0.5 inline w-3.5 h-3.5" aria-label={t("then")} />{" "}
       {shownActions.map((a, i) => (
