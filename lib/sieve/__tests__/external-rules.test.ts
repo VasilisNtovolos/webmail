@@ -116,6 +116,25 @@ describe('external rule preservation (issue #201)', () => {
       expect(result.rules[0]?.rawBlock).toContain(block);
     });
 
+    it('keeps a rule with more than 32 nested groups opaque', () => {
+      const nested = 'anyof('.repeat(33) + 'true' + ')'.repeat(33);
+      const block = `if ${nested} {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+
+      expect(result.rules[0]?.origin).toBe('opaque');
+      expect(result.rules[0]?.rawBlock).toContain(block);
+    });
+
+    it('reads a rule with exactly 32 nested groups', () => {
+      const nested = 'anyof('.repeat(32) + 'true' + ')'.repeat(32);
+      const block = `if ${nested} {\n    fileinto "VIP";\n}`;
+      const result = parseScript(`require ["fileinto"];\n\n${block}`);
+
+      expect(result.rules[0]?.origin).toBe('external');
+      expect(result.rules[0]?.conditionTree).toBeDefined();
+      expect(result.rules[0]?.rawBlock).toContain(block);
+    });
+
     it('parses a Roundcube-style rule with "# rule:[Name]" comment', () => {
       const script = `require ["fileinto"];\n\n# rule:[Archive Newsletters]\nif header :contains "List-Id" "news" {\n    fileinto "Newsletters";\n}\n`;
       const result = parseScript(script);

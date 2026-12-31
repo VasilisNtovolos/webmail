@@ -663,19 +663,23 @@ function parseCondition(raw: string): { matchType: 'all' | 'any'; conditions: Fi
   return { matchType, conditions };
 }
 
-function parseConditionTree(raw: string): FilterConditionTree | null {
+const MAX_CONDITION_DEPTH = 32;
+
+function parseConditionTree(raw: string, depth = 0): FilterConditionTree | null {
   const s = raw.trim();
 
   const group = /^(allof|anyof)\s*\(([\s\S]*)\)$/.exec(s);
 
   if (group) {
+    if (depth >= MAX_CONDITION_DEPTH) return null;
+
     const parts = splitTopLevelComma(group[2]);
     if (parts.length === 0) return null;
 
     const children: FilterConditionTree[] = [];
 
     for (const part of parts) {
-      const child = parseConditionTree(part);
+      const child = parseConditionTree(part, depth + 1);
       if (child === null) return null;
       children.push(child);
     }
